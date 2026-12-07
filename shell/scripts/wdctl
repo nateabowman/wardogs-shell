@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-}" in
+ start) qs -c wardogs -n -d
+   exec qs -c wardogs ipc call shell selectFaction ;;
+ stop) exec qs -c wardogs kill ;;
+ stealth|swap)
+   case "${2:-toggle}" in
+     toggle) exec qs -c wardogs ipc call shell toggleStealth ;;
+     true|on) exec qs -c wardogs ipc call shell stealth true ;;
+     false|off) exec qs -c wardogs ipc call shell stealth false ;;
+     *) echo 'Use stealth [toggle|on|off|true|false]' >&2; exit 2 ;;
+   esac ;;
+ launcher|switcher|control|settings|overview|calendar|diagnostics|notifications|clipboard|emoji|session) exec qs -c wardogs ipc call shell toggle "$1" ;;
+ faction) exec qs -c wardogs ipc call shell selectFaction ;;
+ join) exec qs -c wardogs ipc call shell joinFaction "${2:-blue}" ;;
+ faction-state) exec qs -c wardogs ipc call shell factionState ;;
+ lock) exec qs -c wardogs ipc call shell lock ;;
+ lock-test) exec qs -c wardogs ipc call shell lockTest ;;
+ recording) exec qs -c wardogs ipc call shell recording "${2:-start}" ;;
+ volume-up) exec qs -c wardogs ipc call shell volumeUp ;;
+ volume-down) exec qs -c wardogs ipc call shell volumeDown ;;
+ volume-mute) exec qs -c wardogs ipc call shell volumeMute ;;
+ mic-mute) exec qs -c wardogs ipc call shell micMute ;;
+ brightness-up) exec qs -c wardogs ipc call shell brightnessUp ;;
+ brightness-down) exec qs -c wardogs ipc call shell brightnessDown ;;
+ media) exec qs -c wardogs ipc call shell media "${2:-toggle}" ;;
+ screenshot-region) exec qs -c wardogs ipc call shell screenshotRegion ;;
+ screenshot-full) exec qs -c wardogs ipc call shell screenshotFull ;;
+ sounds) exec qs -c wardogs ipc call shell sounds ;;
+ caffeine) exec qs -c wardogs ipc call shell caffeine ;;
+ scanlines) exec qs -c wardogs ipc call shell scanlines ;;
+ wallpaper) exec qs -c wardogs ipc call shell wallpaperNext ;;
+ wallpaper-prev) exec qs -c wardogs ipc call shell wallpaperPrev ;;
+ state) exec qs -c wardogs ipc call shell state ;;
+ *) echo "Use start, stop, launcher, settings, control, overview, calendar, notifications, session, lock, recording, stealth." >&2; exit 2 ;;
+esac

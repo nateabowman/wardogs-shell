@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+session="$config/wardogs/session"
+if [[ ! -x "$session" ]]; then session="$HOME/.config/wardogs/session"; fi
+if [[ ! -x "$session" ]]; then
+    printf '%s\n' 'WARDOGS user profile is missing. Run install.sh --apply for this account first.' >&2
+    exit 1
+fi
+exec "$session"

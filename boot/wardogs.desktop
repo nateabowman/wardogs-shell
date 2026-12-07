@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=WARDOGS
+Comment=Independent WARDOGS workstation profile
+Exec=/usr/share/wardogs/user-session
+Type=Application
+DesktopNames=Hyprland

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=WARDOGS
+Description=Original industrial terminal
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/wardogs
+ScriptFile=/usr/share/plymouth/themes/wardogs/wardogs.script

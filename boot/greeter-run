@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -uo pipefail
+/usr/bin/qs -p /usr/share/wardogs/greeter
+status=$?
+# greetd waits for its entire greeter command to exit before starting the user session.
+/usr/bin/hyprctl dispatch 'hl.dsp.exit()'
+exit "$status"

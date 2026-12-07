@@ -1,0 +1,29 @@
+{
+  "logo": {
+    "type": "data",
+    "source": "  /\\  /\\\n /  \\/  \\\n|  W D  |\n \\  /\\ /\n  \\/  \\/",
+    "color": {
+      "1": "blue"
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "blue"
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "WARDOGS / BATTLEFIELD WORKSTATION"
+    },
+    "os",
+    "kernel",
+    "wm",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "uptime"
+  ]
+}
