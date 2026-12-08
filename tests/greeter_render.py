@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/screenshots';OUT.mkdir(e
 for width,height,scale in [(1280,720,1),(1920,1080,1),(1280,720,1.5),(1920,1080,1.5)]:
  with tempfile.TemporaryDirectory(prefix='wardogs-greeter-layout-') as folder:
   base=Path(folder);g=base/'greeter';shutil.copytree(ROOT/'greeter',g)
-  shutil.copy(ROOT/'shell/assets/battlefield.png',g);shutil.copy(ROOT/'shell/assets/fonts/BarlowCondensed-SemiBold.ttf',g)
+  shutil.copy(ROOT/'shell/assets/field-camo.png',g);shutil.copy(ROOT/'shell/assets/fonts/BarlowCondensed-SemiBold.ttf',g)
   runtime=base/'runtime';runtime.mkdir(mode=0o700)
   text=(g/'shell.qml').read_text();text=text.replace(' PanelWindow {',' FloatingWindow {').replace(' model:Quickshell.screens',' model:[{}]').replace(' screen:modelData','')
   text=re.sub(r'^ anchors \{top:true;bottom:true;left:true;right:true\}\n','',text,flags=re.M)

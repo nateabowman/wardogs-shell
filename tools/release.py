@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Package a reproducible source release, excluding caches and test-only guest files."""
 from pathlib import Path
-import tarfile,hashlib,json,io,gzip
+import tarfile,hashlib,json,io,gzip,subprocess
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT.parent/'desktop-releases/releases';OUT.mkdir(parents=True,exist_ok=True)
 version=(ROOT/'VERSION').read_text().strip();prefix='wardogs-'+version;archive=OUT/(prefix+'.tar.gz')
 # The acceptance controller injects hooks only into disposable guest copies.
 assert 'target:"acceptance"' not in (ROOT/'shell/shell.qml').read_text()
 assert 'target:"acceptance"' not in (ROOT/'greeter/shell.qml').read_text()
-files=[p for p in sorted(ROOT.rglob('*')) if p.is_file() and not any(part in {'.git','__pycache__','.release'} for part in p.relative_to(ROOT).parts) and p.suffix!='.pyc']
+if (ROOT/'.git').exists():
+ names=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=ROOT).decode().split('\0')
+else:
+ names=json.loads((ROOT/'SOURCE_MANIFEST.json').read_text()).keys()
+files=sorted(ROOT/name for name in names if name and (ROOT/name).is_file())
 manifest={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 with archive.open('wb') as raw, gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as compressed, tarfile.open(fileobj=compressed,mode='w') as t:
  for p in files:

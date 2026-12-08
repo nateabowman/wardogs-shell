@@ -67,6 +67,11 @@ PanelWindow {
     Connections { target: Emoji; function onEntriesChanged() { if (win.shown && win.emoji) win.refresh() } }
 
     Rectangle {anchors.fill:parent;color:Theme.panelSolid;opacity:lifecycle.progress}
+    Image {
+        anchors.fill: parent; visible: !Theme.stealth
+        source: Assets.factionLandscape; fillMode: Image.PreserveAspectCrop
+        verticalAlignment: Image.AlignTop; opacity: lifecycle.progress * 0.27
+    }
     StaticBurst {id:burst}
     Item {
         id:panel
@@ -163,7 +168,7 @@ clip:true;contentHeight:details.implicitHeight
         Column {
             id:slots;anchors {left:parent.left;right:parent.right;bottom:parent.bottom}
 spacing:8
-            Text {text:Theme.t("PINNED LOADOUT / 6 SLOTS","Pinned applications");color:Theme.muted;font.family:Theme.label;font.pixelSize:Theme.secondarySize}
+            Text {text:Theme.t("PV-1  /  PINNED LOADOUT  /  6 SLOTS","Pinned applications");color:Theme.muted;font.family:Theme.label;font.pixelSize:Theme.secondarySize}
             Row {width:parent.width;spacing:8
                 Repeater {model:6
                     Button {

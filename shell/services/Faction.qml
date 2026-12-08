@@ -37,9 +37,9 @@ Singleton {
   if (faction === "red") redAttempts++
   if (faction === "green") greenAttempts++
   if (!Logic.admitted(faction,redAttempts,greenAttempts,redThreshold,greenThreshold)) {
-   feedbackFaction=faction; feedback="Faction full — retry"; retry.restart(); return false
+   feedbackFaction=faction; feedback="Faction full · Attempt " + (faction === "red" ? redAttempts : greenAttempts); Shell.fx("radio-retry"); retry.restart(); return false
   }
-  selected=faction; if (Preferences.ready) Preferences.set("faction","selected",faction); else pendingSelection=faction; active=false; feedback=""; Shell.close(); return true
+  selected=faction; if (Preferences.ready) Preferences.set("faction","selected",faction); else pendingSelection=faction; active=false; feedback=""; Shell.fx("radio-join"); Shell.close(); return true
  }
  Connections {target:Preferences
   function onReadyChanged() {if(Preferences.ready){if(root.pendingSelection!==""){Preferences.set("faction","selected",root.pendingSelection);root.pendingSelection=""}else root.selected=Preferences.values.faction.selected}}

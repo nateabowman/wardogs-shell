@@ -16,7 +16,7 @@ import tempfile
 VERSION = 1
 MAX_BYTES = 256 * 1024
 DEFAULTS = {
-    'appearance': {'stealth': False, 'wallpaper': 0, 'backdropMode': 'random',
+    'appearance': {'stealth': False, 'wallpaper': 0, 'backdropMode': 'faction',
                    'atmosphere': 'Operational', 'density': 'comfortable', 'textScale': 1.0},
     'faction': {'selected': 'blue'},
     'motion': {'mode': 'full'},
@@ -32,7 +32,7 @@ DEFAULTS = {
     'calendar': {'zones':[]},
     'monitors': {},
 }
-ENUMS = {'selected': ('blue','red','green'), 'backdropMode': ('random','rotate','fixed'), 'atmosphere': ('Minimal','Operational','Cinematic'),
+ENUMS = {'selected': ('blue','red','green'), 'backdropMode': ('faction','random','rotate','fixed'), 'atmosphere': ('Minimal','Operational','Cinematic'),
          'density': ('compact','comfortable'), 'mode': ('full','reduced','disabled'),
          'newWindowMode': ('preserve','floating','tiling'), 'taskbarPosition': ('top','bottom'), 'monitorPolicy': ('all','current','primary')}
 RANGES = {'wallpaper': (0,100000), 'textScale': (1,1.5), 'level': (0,2), 'volume': (0,1),

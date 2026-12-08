@@ -52,7 +52,7 @@ ShellRoot {
  visible:true
  implicitWidth:1280;implicitHeight:800
  color:"#11151a"
- Image {anchors.fill:parent;source:Qt.resolvedUrl("battlefield.png");fillMode:Image.PreserveAspectCrop;opacity:0.3}
+ Image {anchors.fill:parent;source:Qt.resolvedUrl("field-camo.png");fillMode:Image.Tile}
  Rectangle {id:housing;anchors.centerIn:parent;width:Math.min(680,parent.width-48);height:Math.min(650,parent.height-48);color:"#ed181d23"
  Rectangle {anchors.fill:parent;anchors.margins:32;color:"transparent";border.color:"#49545f"}
  Flickable {

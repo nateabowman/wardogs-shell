@@ -9,7 +9,7 @@ Singleton {
     id: root
     property var values: ({
         version: 1,
-        appearance: {stealth:false, wallpaper:0, backdropMode:"random", atmosphere:"Operational", density:"comfortable", textScale:1},
+        appearance: {stealth:false, wallpaper:0, backdropMode:"faction", atmosphere:"Operational", density:"comfortable", textScale:1},
         faction: {selected:"blue"}, motion: {mode:"full"}, sound: {level:0, volume:0.7, voice:false},
         panels: {taskbarPosition:"bottom", taskbarSize:40, autoHide:false, monitorPolicy:"all", groupApplications:false, pins:[]},
         launcher: {favorites:[], recents:[], fileSearch:false, folders:[]},
@@ -46,7 +46,7 @@ Singleton {
         // Check basic types/ranges locally so legacy property aliases remain safe.
         var old = values[section][key]
         if (typeof old !== typeof value) return false
-        var enums = {selected:["blue","red","green"],newWindowMode:["preserve","floating","tiling"],backdropMode:["random","rotate","fixed"], atmosphere:["Minimal","Operational","Cinematic"], density:["compact","comfortable"], mode:["full","reduced","disabled"], taskbarPosition:["top","bottom"], monitorPolicy:["all","current","primary"]}
+        var enums = {selected:["blue","red","green"],newWindowMode:["preserve","floating","tiling"],backdropMode:["faction","random","rotate","fixed"], atmosphere:["Minimal","Operational","Cinematic"], density:["compact","comfortable"], mode:["full","reduced","disabled"], taskbarPosition:["top","bottom"], monitorPolicy:["all","current","primary"]}
         if (enums[key] && enums[key].indexOf(value) < 0) return false
         var ranges = {wallpaper:[0,100000], textScale:[1,1.5], level:[0,2], volume:[0,1], taskbarSize:[32,72], historyLimit:[0,500], dimAfter:[30,86400], lockAfter:[30,86400], offAfter:[30,86400], sleepAfter:[30,86400]}
         if (ranges[key] && (!isFinite(value) || value < ranges[key][0] || value > ranges[key][1])) return false

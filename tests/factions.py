@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(prefix='wardogs-factions-') as temp:
  (services/'Faction.qml').write_text(source)
  shutil.copy(ROOT/'shell/services/FactionLogic.js',services)
  (services/'Preferences.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject {property bool ready:true;property var values:({faction:{selected:"green"}});function set(section,key,value){var next=JSON.parse(JSON.stringify(values));next[section][key]=value;values=next;return true}}')
- (services/'Shell.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject {function close(){}}')
+ (services/'Shell.qml').write_text('pragma Singleton\nimport QtQuick\nQtObject {function close(){} function fx(name){}}')
  (services/'qmldir').write_text('module qs.services\nsingleton Faction 1.0 Faction.qml\nsingleton Preferences 1.0 Preferences.qml\nsingleton Shell 1.0 Shell.qml\n')
  (base/'tst_factions.qml').write_text('''import QtQuick
 import QtTest
@@ -28,7 +28,7 @@ Item {
    Faction.redThreshold=data.red;Faction.greenThreshold=data.green
    for(var i=1;i<data.red;i++)verify(!Faction.join("red"))
    for(var j=1;j<data.green;j++)verify(!Faction.join("green"))
-   compare(Faction.redAttempts,data.red-1);compare(Faction.greenAttempts,data.green-1)
+   compare(Faction.feedback,"Faction full · Attempt "+(data.green-1));compare(Faction.redAttempts,data.red-1);compare(Faction.greenAttempts,data.green-1)
    verify(Faction.join("red"));compare(Faction.selected,"red")
    Faction.begin();Faction.greenThreshold=data.green
    for(var k=1;k<data.green;k++)verify(!Faction.join("green"))

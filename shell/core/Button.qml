@@ -6,6 +6,8 @@ FocusScope {
     property string text: ""
     property bool checked: false
     property bool destructive: false
+    property bool chrome: true
+    readonly property bool hovered: hover.hovered
     signal clicked()
     activeFocusOnTab: true
     onActiveFocusChanged: if (activeFocus) {
@@ -33,6 +35,7 @@ FocusScope {
         }
     }
     Rectangle {
+        visible: root.chrome
         anchors.fill: parent
         radius: Theme.stealth ? 5 : 2
         color: root.checked || hover.hovered ? Theme.interactionFill : Theme.surfaceRaised
@@ -42,6 +45,7 @@ FocusScope {
         Behavior on color { ColorAnimation { duration: Theme.feedbackDuration } }
     }
     Text {
+        visible: root.chrome
         id: caption
         anchors.centerIn: parent
         width: Math.max(0, root.width - 24)

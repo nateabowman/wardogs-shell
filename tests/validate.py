@@ -167,6 +167,12 @@ FloatingWindow {
                 for (var value of ["1/0", "2^101", "process.exit()", "(".repeat(25)+"1"+")".repeat(25)]) { try { Calculator.calculate(value) } catch (error) { rejected++ } }
                 harness.check(rejected === 4, "arithmetic bounds and code rejection")
                 harness.check(Preferences.appearance.atmosphere === "Operational", "operational default")
+                harness.check(Assets.wallpaperFor("").endsWith("landscape-"+Faction.selected+".jpg"), "default wallpaper follows faction")
+                var oldValues = Preferences.values
+                Preferences.values = Object.assign({}, oldValues, {monitors: {"demo-output": {wallpaper: 1}}})
+                harness.check(Assets.wallpaperFor("demo-output").endsWith("kolchia.jpg"), "monitor wallpaper takes precedence")
+                Preferences.values = oldValues
+                harness.check(Assets.wallpapers.length === 4, "official valley and three faction wallpapers")
                 harness.check(Preferences.set("appearance", "textScale", 1.5), "text scaling")
                 harness.check(!Preferences.set("appearance", "textScale", 2), "invalid scale rejection")
                 life.requested = true

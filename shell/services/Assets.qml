@@ -7,11 +7,12 @@ import QtQuick
 Singleton {
     id: root
     readonly property string dir: Qt.resolvedUrl("../assets/").toString().replace("file://", "")
-    property var wallpapers: [dir + "battlefield.png"]
-    property alias wallpaper: saved.wallpaper     // wallpapers[n - 1]; anything out of range shows the Command image
+    readonly property var wallpapers: [dir + "kolchia.jpg", dir + "landscape-blue.jpg", dir + "landscape-red.jpg", dir + "landscape-green.jpg"]
+    readonly property url factionLandscape: Qt.resolvedUrl("../assets/landscape-" + Faction.selected + ".jpg")
+    property alias wallpaper: saved.wallpaper
     property alias soundLevel: saved.soundLevel   // 2 = all, 1 = effects only, 0 = silent
     property alias stealth: saved.stealth         // plain, silent work look (SUPER+B)
-    property alias backdropMode: saved.backdropMode   // "random" (new one each start), "rotate" (also every 30 min), "fixed"
+    property alias backdropMode: saved.backdropMode
 
     // A backdrop other than the current one.
     function shuffle() {
@@ -20,11 +21,6 @@ Singleton {
         var pick = wallpaper
         while (pick === wallpaper) pick = 1 + Math.floor(Math.random() * n)
         wallpaper = pick
-    }
-    // Bundled original operations map is the fallback wallpaper.
-    readonly property string citadel: {
-        for (var i = 0; i < wallpapers.length; i++) if (wallpapers[i].indexOf("episodic_chapter4") >= 0) return wallpapers[i]
-        return wallpapers.length ? wallpapers[0] : ""
     }
     Timer {
         interval: 30 * 60 * 1000; repeat: true
@@ -35,8 +31,8 @@ Singleton {
     function ui(name) { return "" } // Legacy decorative textures are retired.
     function wallpaperFor(name) {
         var override = Preferences.monitors[name]
-        var index = override && override.wallpaper !== undefined ? override.wallpaper : wallpaper
-        return index > 0 && index <= wallpapers.length ? "file://" + wallpapers[index - 1] : (citadel !== "" ? "file://" + citadel : "")
+        var index = override && override.wallpaper !== undefined ? override.wallpaper : backdropMode === "faction" ? 0 : wallpaper
+        return index > 0 && index <= wallpapers.length ? "file://" + wallpapers[index - 1] : factionLandscape.toString()
     }
     readonly property string wallpaperSource: wallpaperFor("")
 
@@ -55,7 +51,7 @@ Singleton {
     }
     Connections {
         target: Preferences
-        function onReadyChanged() { if (Preferences.ready && root.wallpapers.length && root.backdropMode !== "fixed") root.shuffle() }
+        function onReadyChanged() { if (Preferences.ready && root.wallpapers.length && ["random", "rotate"].indexOf(root.backdropMode) !== -1) root.shuffle() }
         function onValuesChanged() {
             saved.wallpaper = Preferences.appearance.wallpaper
             saved.soundLevel = Preferences.sound.level

@@ -8,3 +8,8 @@ docs/**/*.json
 docs/*.json
 docs/**/*.png
 docs/*.png
+!docs/media/faction-picker.png
+
+# Local copies of the publisher gallery, populated by the installer.
+shell/assets/kolchia.jpg
+shell/assets/landscape-*.jpg

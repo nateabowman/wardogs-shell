@@ -23,6 +23,10 @@ PanelWindow {
     PanelLifecycle { id: life; requested: win.shown }
     onShownChanged: if (shown) { moving=false; workspace = Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.id>0 ? Hyprland.focusedWorkspace.id : 1; selected = 0; surface.forceActiveFocus() }
     Rectangle { anchors.fill: parent; color: "#ee11151a"; opacity: life.progress; enabled: life.interactive; TapHandler { onTapped: Shell.close() } }
+    Image {
+        anchors.fill: parent; visible: !Theme.stealth
+        source: "../assets/operations.svg"; fillMode: Image.PreserveAspectCrop; opacity: life.progress * 0.60
+    }
     Item {
         id: surface; anchors { fill: parent; margins: 24 } opacity: life.progress; enabled: life.interactive; focus: true
         Keys.onPressed: event => {

@@ -24,6 +24,7 @@ Column {
         Button { text: Assets.stealth ? "Stealth on" : "Stealth off"; checked: Assets.stealth; onClicked: Assets.stealth=!Assets.stealth }
         Flow { width: parent.width; spacing: 8
             Repeater { model: ["compact","comfortable"]; Button { required property string modelData; text: modelData; checked: Preferences.appearance.density===modelData; onClicked: Preferences.set("appearance","density",modelData) } }
+            Button { text: "Faction wallpaper"; checked: Assets.backdropMode === "faction"; onClicked: Assets.backdropMode = "faction" }
             Button { text: "Next wallpaper"; onClicked: Shell.wallpaperStep(1) }
             Button { text: "Previous wallpaper"; onClicked: Shell.wallpaperStep(-1) }
         }

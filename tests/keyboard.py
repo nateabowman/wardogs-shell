@@ -86,7 +86,7 @@ Item {
 }''')
         env = {**os.environ,'QT_QPA_PLATFORM':'offscreen','QT_QUICK_BACKEND':'software','QT_QPA_PLATFORMTHEME':'','QT_STYLE_OVERRIDE':'Fusion','DISPLAY':'','WAYLAND_DISPLAY':'',
                'DBUS_SYSTEM_BUS_ADDRESS':'unix:path='+str(base/'none'),'DBUS_SESSION_BUS_ADDRESS':'unix:path='+str(base/'none')}
-        runner = shutil.which('qmltestrunner') or '/usr/lib/qt6/bin/qmltestrunner'
+        runner = '/usr/lib/qt6/bin/qmltestrunner'
         result = subprocess.run([runner,'-input',str(base),'-import',str(base)],env=env,capture_output=True,text=True,timeout=15)
         print(result.stdout+result.stderr)
         if result.returncode: raise RuntimeError('Keyboard interaction tests failed')

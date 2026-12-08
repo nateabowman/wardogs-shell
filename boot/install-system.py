@@ -84,7 +84,7 @@ def operate(root,action,components,apply=False):
   for p in (ROOT/'greeter').rglob('*'):
    if p.is_file() and '__pycache__' not in p.parts:write('/usr/share/wardogs/greeter/'+str(p.relative_to(ROOT/'greeter')),p.read_bytes())
   write('/usr/share/wardogs/greeter/BarlowCondensed-SemiBold.ttf',(ROOT/'shell/assets/fonts/BarlowCondensed-SemiBold.ttf').read_bytes())
-  write('/usr/share/wardogs/greeter/battlefield.png',(ROOT/'shell/assets/battlefield.png').read_bytes())
+  write('/usr/share/wardogs/greeter/field-camo.png',(ROOT/'shell/assets/field-camo.png').read_bytes())
   for n in ['greeter.lua','greeter-session','greeter-run','user-session']:write('/usr/share/wardogs/'+n,(ROOT/'boot'/n).read_bytes(),0o755 if n in ('greeter-session','greeter-run','user-session') else 0o644)
   write('/usr/share/wayland-sessions/wardogs.desktop',(ROOT/'boot/wardogs.desktop').read_bytes())
   # Retain all original TOML sections; change only default_session.command.

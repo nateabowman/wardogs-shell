@@ -1,7 +1,5 @@
-WARDOGS release artwork and faction emblems are original, unofficial game-inspired assets. No game images, extracted assets or game soundtrack are distributed.
+# Artwork and audio credits
 
-`battlefield.png` was created with the built-in image generation tool for this redesign. The production prompt is in ARTWORK_PROMPT.txt. It depicts a desaturated industrial mountain valley and radar installation. The generated image was copied into this project and is not dependent on a tool cache path.
+The desktop wallpapers are unmodified in-game screenshots published in the [official WARDOGS gallery](https://www.wardogs.com/). BULKHEAD and Team17 retain their respective rights. The installer fetches the four originals from the publisher’s image host. Exact URLs and SHA-256 checksums are in `official-wallpapers.txt`. The source distribution includes the manifest. The faction-to-scene mapping is an editorial choice for this unofficial shell.
 
-`faction-blue.svg`, `faction-red.svg` and `faction-green.svg` are original code-authored emblems for Lonestar, Valkyra and Manticore. They are design interpretations, not official faction insignia. The earlier unused operations-map assets remain original project work.
-
-Barlow Condensed is bundled under the SIL Open Font License; see fonts/BarlowCondensed-OFL.txt. Emoji data retains its separate attribution. Interface cues and release ambient audio are synthesized original audio. Greeter/boot integration adapts MU/TH/UR by Nate Bowman under MIT.
+The three vector emblems are original interpretations by the shell project. The digital camouflage, Control Zone map, interface cues and two radio tones are original project work. Barlow Condensed is distributed under the SIL Open Font License in `fonts/BarlowCondensed-OFL.txt`. Emoji data has separate attribution in `emoji-PROVENANCE.txt`.
